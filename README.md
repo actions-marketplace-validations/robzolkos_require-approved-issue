@@ -18,12 +18,19 @@ Maintainers and other users with write access are automatically exempt.
 
 ## Usage
 
+**Important:** Use `pull_request_target` instead of `pull_request` as the trigger.
+PRs from forks (the primary use case for this action) receive a read-only
+`GITHUB_TOKEN` with `pull_request`, which prevents the action from posting
+comments or closing the PR. `pull_request_target` runs in the context of the
+base repository with full permissions. This is safe because the action does not
+check out or execute any code from the PR.
+
 ### Close mode (default — strictest)
 
 ```yaml
 name: Require Approved Issue
 on:
-  pull_request:
+  pull_request_target:
     types: [opened, reopened]
 
 permissions:
@@ -49,7 +56,7 @@ approved by a maintainer first, then reopen the PR (or open a new one).
 ```yaml
 name: Require Approved Issue
 on:
-  pull_request:
+  pull_request_target:
     types: [opened, reopened, synchronize]
 
 permissions:
