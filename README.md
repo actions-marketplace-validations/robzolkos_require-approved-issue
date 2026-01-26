@@ -121,6 +121,16 @@ The `mode` input controls what happens when a PR fails validation:
 6. If at least one linked issue is approved, the PR passes
 7. Otherwise, a comment is posted and the PR is closed (or the check fails, depending on `mode`)
 
+## First-time contributors
+
+GitHub requires a maintainer to approve workflow runs from first-time
+contributors before any actions execute. This means a maintainer will already
+be reviewing the PR before this action runs — giving you an opportunity to
+manually close it or approve the run and let the action handle it.
+
+Once a contributor has had their first workflow run approved, all subsequent
+PRs from them will trigger the action automatically with no manual step.
+
 ## License
 
 MIT
