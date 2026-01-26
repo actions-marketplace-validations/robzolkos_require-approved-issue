@@ -1,0 +1,55 @@
+name: 'Require Approved Issue'
+description: 'Closes PRs (or fails a status check) unless linked to an issue with a maintainer-approved reaction'
+author: 'robzolkos'
+
+branding:
+  icon: 'shield'
+  color: 'red'
+
+inputs:
+  github-token:
+    description: 'GitHub token for API calls'
+    required: false
+    default: ${{ github.token }}
+  mode:
+    description: >
+      What to do when a PR fails validation.
+      "close" — close the PR with a comment (default).
+      "status-check" — fail the check but leave the PR open.
+    required: false
+    default: 'close'
+  reaction:
+    description: 'Reaction content to look for on the linked issue (e.g. +1, heart, rocket)'
+    required: false
+    default: '+1'
+  no-issue-message:
+    description: 'Comment posted when the PR has no linked issue'
+    required: false
+    default: >
+      This PR does not reference an approved issue. Please link an issue using
+      a closing keyword in your PR description (e.g. "Fixes #123").
+      The issue must have a reaction from a maintainer before a PR can be submitted.
+  no-approval-message:
+    description: 'Comment posted when the linked issue lacks a maintainer approval reaction'
+    required: false
+    default: >
+      The linked issue(s) do not have the required approval reaction from a maintainer.
+      Please ask a maintainer to react to the issue before submitting a PR.
+  exempt-authors:
+    description: 'Comma-separated list of usernames exempt from this check'
+    required: false
+    default: ''
+  exempt-label:
+    description: 'PRs with this label skip the check'
+    required: false
+    default: ''
+
+outputs:
+  approved:
+    description: '"true" or "false" — whether the PR passed validation'
+  linked-issues:
+    description: 'Comma-separated list of linked issue numbers found in the PR body'
+
+runs:
+  using: 'node22'
+  main: 'dist/index.js'
